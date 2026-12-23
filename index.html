@@ -17,6 +17,7 @@
       --muted: #6f6980;
       --purple: #6d28d9;
       --purple-dark: #5420aa;
+      --surface: #ffffff;
       --line: #e8e1f5;
     }
 
@@ -25,8 +26,8 @@
     }
 
     body {
-      margin: 0;
       min-height: 100vh;
+      margin: 0;
       padding: 32px 18px;
       font-family: Arial, Helvetica, sans-serif;
       color: var(--ink);
@@ -59,21 +60,11 @@
       letter-spacing: 0.2px;
     }
 
-    .toplink {
-      color: var(--muted);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .toplink:hover {
-      color: var(--purple);
-    }
-
     .panel {
       padding: clamp(24px, 6vw, 58px);
+      background: rgba(255, 255, 255, 0.86);
       border: 1px solid var(--line);
       border-radius: 26px;
-      background: rgba(255, 255, 255, 0.86);
       box-shadow: 0 18px 55px rgba(47, 31, 92, 0.09);
     }
 
@@ -83,10 +74,10 @@
 
     .avatar {
       display: grid;
-      place-items: center;
       width: 102px;
       height: 102px;
       margin: 0 auto 20px;
+      place-items: center;
       border-radius: 50%;
       color: white;
       background: linear-gradient(135deg, #9b72f2, #5b25bd);
@@ -128,10 +119,10 @@
 
     .chip {
       padding: 9px 15px;
-      border: 1px solid #e3d7ff;
-      border-radius: 999px;
       color: var(--purple-dark);
       background: #f0eaff;
+      border: 1px solid #e3d7ff;
+      border-radius: 999px;
       font-size: 0.92rem;
       font-weight: 700;
     }
@@ -146,9 +137,9 @@
     button,
     .button {
       display: inline-flex;
+      min-height: 44px;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
       padding: 11px 17px;
       border: 1px solid var(--purple);
       border-radius: 11px;
@@ -171,8 +162,7 @@
     }
 
     button:focus-visible,
-    .button:focus-visible,
-    .toplink:focus-visible {
+    .button:focus-visible {
       outline: 3px solid #c7afff;
       outline-offset: 3px;
     }
@@ -190,10 +180,10 @@
       min-height: 144px;
       margin-top: 25px;
       padding: 24px;
+      text-align: left;
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 17px;
-      background: white;
-      text-align: left;
     }
 
     .content h2 {
@@ -207,44 +197,11 @@
       line-height: 1.7;
     }
 
-    .project {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 17px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .project:first-of-type {
-      margin-top: 14px;
-    }
-
-    .project h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-    }
-
-    .project p {
-      font-size: 0.95rem;
-    }
-
-    .project a {
-      flex: none;
-      color: var(--purple);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .project a:hover {
-      text-decoration: underline;
-    }
-
     .footer {
       padding: 22px 8px 4px;
       color: var(--muted);
-      font-size: 0.9rem;
       text-align: center;
+      font-size: 0.9rem;
     }
 
     @media (max-width: 560px) {
@@ -254,15 +211,6 @@
 
       .panel {
         border-radius: 20px;
-      }
-
-      .project {
-        display: block;
-      }
-
-      .project a {
-        display: inline-block;
-        margin-top: 10px;
       }
 
       .topbar {
@@ -285,9 +233,6 @@
   <main class="page">
     <nav class="topbar" aria-label="Main navigation">
       <span class="brand">✦ MiniFolio</span>
-      <a class="toplink" href="mailto:tineshbhangale1234@gmail.com">
-        Let’s connect ↗
-      </a>
     </nav>
 
     <section class="panel hero" aria-labelledby="name">
@@ -297,9 +242,9 @@
       <h1 id="name">Hi, I’m Tinesh Bhangale</h1>
 
       <p class="intro">
-        I’m learning web development and enjoy turning ideas into useful
-        projects. I’m currently building my skills in front-end development
-        and exploring full-stack technologies.
+        I’m a Computer Engineering student interested in software development.
+        I’m learning front-end and back-end technologies by building practical
+        projects and exploring how applications and databases work together.
       </p>
 
       <div class="chips" aria-label="Current skills">
@@ -309,12 +254,10 @@
         <span class="chip">Learning MERN</span>
       </div>
 
-      <div class="actions" aria-label="Portfolio sections">
+      <div class="actions" aria-label="MiniFolio sections">
         <button type="button" data-section="about">About me</button>
         <button type="button" data-section="certificates">Certificates</button>
-        <a class="button" href="mailto:tineshbhangale1234@gmail.com">
-          Contact me
-        </a>
+        <button type="button" data-section="contact">Contact me</button>
         <button type="button" data-section="projects">Projects</button>
       </div>
 
@@ -344,65 +287,68 @@
       about: `
         <h2>About me</h2>
         <p>
-          I’m a Computer Engineering student learning web development.
-          I’m building a strong foundation in HTML, CSS, and JavaScript
-          while exploring how full-stack applications work.
+          I’m a Computer Engineering student who enjoys learning by building.
+          I’m developing my skills in Java, Spring Boot, MySQL, HTML, CSS, and
+          JavaScript through hands-on projects.
+        </p>
+        <p style="margin-top: 14px">
+          <a
+            class="button secondary"
+            href="https://www.linkedin.com/in/tineshbhangale7/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit my LinkedIn profile ↗
+          </a>
         </p>
       `,
 
       certificates: `
         <h2>Certificates</h2>
-        <p>
-          View my Python certificate:
+        <p>Explore my certificates in Google Drive.</p>
+        <p style="margin-top: 14px">
           <a
             class="button secondary"
-            href="./Tinesh%20Python%20Certificate.pdf"
+            href="https://drive.google.com/drive/folders/1V0ws8eBFLLfk1aDcjTGmnrUhF0ETfMjr"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
-            View Python Certificate
+            View my certificates ↗
+          </a>
+        </p>
+      `,
+
+      contact: `
+        <h2>Contact me</h2>
+        <p>View my resume below.</p>
+        <p style="margin-top: 14px">
+          <a
+            class="button secondary"
+            href="./Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View resume PDF ↗
           </a>
         </p>
       `,
 
       projects: `
         <h2>Projects</h2>
-
-        <article class="project">
-          <div>
-            <h3>Virtual Banking System</h3>
-            <p>
-              A student project exploring a banking interface and its core
-              features. A web-based Virtual Banking System project that demonstrates a simple
-              digital banking experience. The project brings key banking information
-              and actions together in one interface.
-            </p>
-          </div>
+        <p>
+          I share my coding projects, experiments, and learning journey on
+          GitHub. Visit my profile to explore my repositories.
+        </p>
+        <p style="margin-top: 18px">
           <a
-            href="https://github.com/tineshbhangale7/VBS"
+            class="button secondary"
+            href="https://github.com/tineshbhangale7"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
-            GitHub ↗
+            View my GitHub profile ↗
           </a>
-        </article>
-
-        <article class="project">
-          <div>
-            <h3>MiniFolio</h3>
-            <p>
-              A simple portfolio page made to practice HTML, CSS, and
-              JavaScript interactions.
-            </p>
-          </div>
-          <a
-            href="https://github.com/tineshbhangale7/MiniFolio"
-            target="_blank"
-            rel="noopener"
-          >
-            GitHub ↗
-          </a>
-        </article>
+        </p>
       `
     };
 
